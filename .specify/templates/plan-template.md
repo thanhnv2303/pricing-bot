@@ -31,7 +31,18 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **Maintainability**: Planned code uses clear names, single-purpose functions,
+  and avoids clever or hidden control flow.
+- **Modular structure**: New or changed logic is divided into modules and
+  submodules by responsibility; domain, infrastructure, integration, interface,
+  and test concerns remain separated.
+- **File size limit**: Each source code file MUST stay below 300 code lines.
+  Files at risk of reaching or exceeding 300 code lines have a split
+  plan before implementation.
+- **Human-readable logic**: Complex flows, transformations, and error paths are
+  described in terms a maintainer can review directly.
+- **Verified change safety**: The plan identifies tests, static checks, or
+  manual validation appropriate to the feature risk.
 
 ## Project Structure
 

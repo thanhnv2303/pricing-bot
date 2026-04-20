@@ -1,50 +1,108 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: template -> 1.0.0
+Modified principles: None; initial ratification from template placeholders
+Added sections: Code Organization Standards; Development Workflow
+Removed sections: Placeholder Section 2; Placeholder Section 3
+Templates requiring updates:
+- Updated: .specify/templates/plan-template.md
+- Updated: .specify/templates/tasks-template.md
+- Reviewed: .specify/templates/spec-template.md (no change required)
+- Reviewed: .specify/extensions/git/commands/*.md (no change required)
+Follow-up TODOs: None
+-->
+# Pricing Bot Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Clear and Maintainable Code
+All production code MUST be easy for a human maintainer to read, reason about,
+and change. Names MUST describe intent, functions MUST have a single clear
+responsibility, and complex logic MUST be broken into smaller units before
+merge. Comments SHOULD explain non-obvious rationale, not restate code.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Rationale: maintainable code reduces defect risk and makes future pricing
+logic changes cheaper and safer.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Modular and Submodule Organization
+Code MUST be organized into modules and submodules by responsibility. Domain
+logic, infrastructure, integrations, interfaces, and tests MUST remain separated
+unless a feature plan documents a specific reason to combine them. Module
+boundaries MUST be explicit through imports, public functions, or documented
+interfaces.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rationale: clear module boundaries keep business logic understandable and
+prevent unrelated concerns from accumulating in the same files.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. File Size Limit
+Each source code file MUST remain below 300 code lines, excluding blank lines,
+comments, generated code, vendored code, and machine-managed artifacts. If a
+change would make a file reach or exceed 300 code lines, the implementation
+MUST split that file into cohesive modules or submodules before completion.
+Temporary exceptions MUST be recorded in Complexity Tracking with a follow-up
+split plan.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Rationale: smaller files are easier to review, test, and modify without hidden
+side effects.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Human-Readable Logic Flow
+Feature logic MUST follow a readable control flow with minimal nesting, clear
+data transformations, and explicit error paths. Implementations MUST avoid
+hidden side effects, overly clever shortcuts, and mixed abstraction levels in a
+single function or module.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Rationale: readable logic helps maintainers verify pricing behavior and detect
+edge-case mistakes.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Verified Change Safety
+Every change MUST include verification appropriate to its risk: tests for
+behavioral changes, static checks when available, and manual validation when
+automation is not practical. Refactors MUST preserve existing behavior and
+SHOULD be protected by regression tests before structural edits when behavior
+is not already covered.
+
+Rationale: maintainability improvements are only valuable when they do not
+silently change working behavior.
+
+## Code Organization Standards
+
+Plans and implementations MUST describe the chosen module structure before
+coding when a feature introduces new source areas or expands existing ones.
+Files that approach the 300-code-line limit MUST be split by cohesive
+responsibility, not by arbitrary line count.
+
+Shared utilities MUST be reused before new helpers are added. New abstractions
+MUST remove real duplication, isolate a meaningful boundary, or make complex
+logic easier to understand. Features MUST NOT add organizational-only layers
+that obscure straightforward control flow.
+
+## Development Workflow
+
+Implementation plans MUST pass the Constitution Check before Phase 0 research
+and again after Phase 1 design. The check MUST confirm maintainability,
+modular structure, file-size compliance, readable logic flow, and verification
+strategy.
+
+Task lists MUST include concrete tasks for module creation, submodule splits
+when needed, and file-size review before completion. Reviewers MUST treat
+violations of this constitution as blocking unless the plan records a justified
+temporary exception and follow-up remediation.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes conflicting local habits and informal practices
+for this repository. Amendments require updating this file, documenting the
+version change in the Sync Impact Report, and synchronizing dependent Spec Kit
+templates when principles affect plans, specs, or tasks.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning follows semantic versioning. MAJOR changes remove or redefine
+principles in a backward-incompatible way. MINOR changes add principles,
+sections, or materially expanded guidance. PATCH changes clarify wording
+without changing governance intent.
+
+Compliance is reviewed during planning, task generation, implementation, and
+code review. Any approved exception MUST identify the violated rule, the reason
+it is necessary, the simpler alternative that was rejected, and the follow-up
+needed to return to compliance.
+
+**Version**: 1.0.0 | **Ratified**: 2026-04-20 | **Last Amended**: 2026-04-20
